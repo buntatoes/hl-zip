@@ -12,11 +12,31 @@ A lossless parallel compression library and CLI written in **H**.
 - **4-way interleaved tANS:** 11-bit (`L = 2048`) entropy coding across literals, sequence tags, and offset slots, with automatic `store` fallback on incompressible blocks.
 - **Integrity checks:** Per-block CRC-32 verification and strict header/payload bounds checking.
 
-## Library Usage (`hlpkg`)
+## How to Install
+
+Requires the [H toolchain](https://github.com/buntatoes/h-lang) (`hlc` and `hlpkg`, `v0.3.3+`).
+
+Add `hl-zip` as a library dependency (module name `hl_zip` in H imports):
 
 ```sh
-hlpkg pin buntatoes/hl-zip@v0.1.0
+hlpkg pin buntatoes/hl-zip@v0.1.0 --name hl_zip
+hlpkg sync --locked
 ```
+
+Or declare it in `h.toml`:
+
+```toml
+[dependencies]
+hl_zip = { github = "buntatoes/hl-zip", tag = "v0.1.0" }
+```
+
+Install the standalone `hlz` CLI binary into `~/.local/bin`:
+
+```sh
+hlpkg install buntatoes/hl-zip@v0.1.0 --name hlz
+```
+
+Manual page: `man 3 hl-zip` (`man/man3/hl-zip.3`).
 
 Available modules:
 
